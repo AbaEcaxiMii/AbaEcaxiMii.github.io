@@ -45,6 +45,10 @@ body.pag_sobre_fundo {
     font-family: deltarune_logo;
 }
 
+.sfx_img {
+    cursor: pointer;
+}
+
 .texto_alinhado_centro {
   display: flex;
   align-items: center; /* centraliza os itens dentro da caixa */
