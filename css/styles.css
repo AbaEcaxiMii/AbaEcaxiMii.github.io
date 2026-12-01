@@ -45,6 +45,10 @@ body.pag_sobre_fundo {
     font-family: deltarune_logo;
 }
 
+.sfx_img{
+    cursor: pointer;
+}
+
 .texto_alinhado_centro {
   display: flex;
   align-items: center; /* centraliza os itens dentro da caixa */
@@ -175,7 +179,7 @@ body.pag_sobre_fundo {
 
 .item_desc[class^="seth"] {
     border: 2px solid blueviolet;
-    background-color: rgba(138, 43, 226, 0.5); /*RED GREEN BLUE OPACIDADE*/
+    background-color: rgba(138, 43, 226, 0.6); /*RED GREEN BLUE OPACIDADE*/
 }
 
 /*Blue*/
@@ -188,7 +192,7 @@ body.pag_sobre_fundo {
 }
 
 .item_titulo[class^="blue"]{
-    background: linear-gradient(45deg, slateblue, gold);
+    background: linear-gradient(45deg, slateblue, khaki);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -197,7 +201,7 @@ body.pag_sobre_fundo {
 
 .item_desc[class^="blue"] {
     border: 2px solid slateblue;
-    background-color: rgba(106, 90, 205, 0.5); /*RED GREEN BLUE OPACIDADE*/
+    background-color: rgba(106, 90, 205, 0.6); /*RED GREEN BLUE OPACIDADE*/
 }
 
 /*Yellow*/
@@ -210,7 +214,7 @@ body.pag_sobre_fundo {
 }
 
 .item_titulo[class^="yellow"]{
-    background: linear-gradient(45deg, gold, orange);
+    background: linear-gradient(45deg, khaki, orange);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -218,7 +222,7 @@ body.pag_sobre_fundo {
 }
 
 .item_desc[class^="yellow"] {
-    border: 2px solid gold;
+    border: 2px solid khaki;
     background-color: rgba(255, 215, 0, 0.5); /*RED GREEN BLUE OPACIDADE*/
 }
 
@@ -273,7 +277,7 @@ body.pag_sobre_fundo {
 }
 
 .item_titulo[class^="flowery"]{
-    background: linear-gradient(45deg, yellow, yellow);
+    background: linear-gradient(45deg, yellow, aqua);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
