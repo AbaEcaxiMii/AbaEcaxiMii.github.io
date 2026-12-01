@@ -28,3 +28,31 @@ tocarSom("Flowery_voiceclip_try_my_flavor", "sons/Flowery_voiceclip_try_my_flavo
 tocarSom("Flowery_voiceclip_what_a_predictable_creature", "sons/Flowery_voiceclip_what_a_predictable_creature.wav");
 tocarSom("Flowery_voiceclip_your_dad's_my_best_friend", "sons/Flowery_voiceclip_your_dad's_my_best_friend.wav");
 tocarSom("Flowery_voiceclip_flowers_blooms_in_your_heart", "sons/Flowery_voiceclip_flowers_blooms_in_your_heart.wav");
+
+let paginaAtual = window.location.pathname.split('/').pop()
+
+const fundos = {
+  'loja.html': {src:'imagens/pink_shop.png',var: '--altura_pink_shop' }, //tem que deixar as variáveis assim, mais fácil de ler
+  'index.html': {src:'imagens/sunrise-deltarune.960x540.gif',var: '--altura_sunrise' },
+};
+
+const config = fundos[paginaAtual];
+
+if (config) {
+  const img = new Image();
+
+  function ajustarAltura() {
+    if (!img.naturalWidth) return; // segurança
+    const proporcao = img.naturalHeight / img.naturalWidth;
+    const altura = Math.ceil(window.innerWidth * proporcao)
+    document.documentElement.style.setProperty(
+      config.var, altura + 'px'
+    );
+    console.log(`${config.var} = ${altura}`);
+  }
+
+  img.onload = ajustarAltura;
+  img.src = config.src; // seta UMA vez só
+
+  window.addEventListener('resize', ajustarAltura);
+}

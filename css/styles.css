@@ -24,6 +24,16 @@ body.pag_principal_fundo {
   background-size: 100% auto, auto;
 }
 
+body.pag_loja_fundo {
+  background-image:
+    url('../imagens/pink_shop.png'),
+    url('../imagens/deltarune_background.gif');
+
+  background-repeat: no-repeat, repeat;
+  background-position: top center, top left;
+  background-size: 100% auto, auto;
+}
+
 body.pag_sobre_fundo {
   background-image: url('../imagens/sunrise-deltarune.960x540.gif');
   background-repeat: repeat-y;/* repete só na vertical */
@@ -31,9 +41,15 @@ body.pag_sobre_fundo {
   background-size: 100% auto;/* usa 100% da largura da pagina, altura proporcional */
 }
 
-.foto_sunrise{
-    min-height: 56.25vw; /*540/960=0,5626, ou seja, a altura é 56.25% da altura, então dá para usar isso pra saber quando termina a foto */
+.foto_pink_shop {
+  height: var(--altura_pink_shop, auto);
 }
+
+.foto_sunrise {
+  height: var(--altura_sunrise, auto);
+}
+
+
 
 .titulo{
     font-family: deltarune_logo;
