@@ -11,7 +11,7 @@ function tocarSom(id_img, arquivo_som) {
     som.currentTime = 0
 
     som = new Audio(arquivo_som); //toca o sfx yay
-    som.volume = 0.5;
+    som.volume = 0.5; //tava muito alto então eu diminui um pouco, era mais fácil que abaixar os arquivos em si
     som.play();
   });
 }
@@ -38,6 +38,7 @@ tocarSom("Flowery_voiceclip_try_my_flavor", "../sons/Flowery_voiceclip_try_my_fl
 tocarSom("Flowery_voiceclip_what_a_predictable_creature", "../sons/Flowery_voiceclip_what_a_predictable_creature.wav");
 tocarSom("Flowery_voiceclip_your_dad's_my_best_friend", "../sons/Flowery_voiceclip_your_dad's_my_best_friend.wav");
 tocarSom("Flowery_voiceclip_flowers_blooms_in_your_heart", "../sons/Flowery_voiceclip_flowers_blooms_in_your_heart.wav");
+tocarSom("Flowery_voiceclip_goodbye", "../sons/Flowery_voiceclip_goodbye.wav");
 
 let paginaAtual = window.location.pathname.split('/').pop()
 
@@ -52,7 +53,7 @@ if (config) {
   const img = new Image();
 
   function ajustarAltura() {
-    if (!img.naturalWidth) return; // segurança
+    if (!img.naturalWidth) return; // segurança, evita checar algo que não existe
     const proporcao = img.naturalHeight / img.naturalWidth;
     const altura = Math.ceil(window.innerWidth * proporcao)
     document.documentElement.style.setProperty(config.var, altura + 'px');
@@ -168,7 +169,7 @@ function imagem_altar(num) {
   desenhar_botoes_loja();
   atualizar_sprite_altar(num);
 
-  /* Mudar se hover */
+  /* Mudar o sprite se hover */
   altar.addEventListener("mouseenter", () => {
     if (!carrinho.includes(num)) {
       altar.src = spr_altar[num+7];
@@ -176,7 +177,7 @@ function imagem_altar(num) {
   });
 
   altar.addEventListener("mouseleave", () => {
-    atualizar_sprite_altar(num); // Atualizar o pilar pra ficar com o sprite correto
+    atualizar_sprite_altar(num);
   });
 
   altar.addEventListener("click", () => {

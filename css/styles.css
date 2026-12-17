@@ -119,10 +119,10 @@ body.pag_sobre_fundo {
 }
 
 .item_titulo{
-
     margin-bottom: 5px; /* Tira o espaço extra que vem antes do titulo */
     margin-top: 0;
 
+    /*Truque que aprendi para fazer titulos multi color*/
     background: linear-gradient(45deg,blueviolet,slateblue);
     background-clip: text;/*define até onde o plano de fundo (seja uma cor ou uma imagem) de um elemento deve se estender dentro de sua caixa*/
     -webkit-background-clip: text; /* Recorta o fundo no formato das letras */
@@ -143,7 +143,7 @@ body.pag_sobre_fundo {
 .stats {
     font-family: courier;
     text-align: center;
-    margin: 0; /* tira a margem padrão do <p> */
+    margin: 0;
 }
 
 /*Normalmente o spr_especial não aparece*/
@@ -377,7 +377,7 @@ body.pag_sobre_fundo {
   border-radius: 8px;
 
   font-family: determination; /*Precisa readicionar a fonte para aparecer*/
-  font-size: 1em; /*Fica feito no tamanho natural*/
+  font-size: 1em; /*Fica feio no tamanho natural*/
 
   resize: vertical; /*Evita que o usuario mude o tamanho horizontal*/
   margin-bottom: 16px;
@@ -386,7 +386,7 @@ body.pag_sobre_fundo {
 .votacao_botoes {
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: 16px
 }
 
 .votacao_botoes button {
@@ -414,7 +414,14 @@ body.pag_sobre_fundo {
 
 /*Loja*/
 
-#moedas{
+.textbox{
+    display: block;
+    margin: 0 auto;
+    width: 86%;
+    height: auto;
+}
+
+.moedas{
     background: linear-gradient(180deg, white, #ff00ff);
     background-clip: text;
     -webkit-background-clip: text;
@@ -422,18 +429,6 @@ body.pag_sobre_fundo {
     color: transparent;
 
     text-align: center;
-}
-
-#flores_venda {
-  transition: opacity 0.6s ease;
-}
-
-.flor_loja{
-    display: block;
-    margin: 0 auto;
-    zoom: 4; /*Aumenta o tamanho*/
-    cursor: pointer;
-    padding: 12px;
 }
 
 #carrinho_itens {
@@ -488,4 +483,16 @@ body.pag_sobre_fundo {
 
 .loja_botoes button:hover {
   transform: scale(1.05);
+}
+
+#flores_venda {
+  transition: opacity 0.6s ease;
+}
+
+.flor_loja{
+    display: block;
+    margin: 0 auto;
+    zoom: 4; /*Aumenta o tamanho*/
+    cursor: pointer;
+    padding: 12px;
 }
