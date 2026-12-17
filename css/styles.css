@@ -1,11 +1,11 @@
 @font-face {
     font-family: determination;
-    src: url('../fontes/DeterminationSansWebRegular-369X.ttf');
+    src: url('../fonts/DeterminationSansWebRegular-369X.ttf');
 }
 
 @font-face {
     font-family: deltarune_logo;
-    src: url('../fontes/deltarune.ttf');
+    src: url('../fonts/deltarune.ttf');
 }
 
 body{
@@ -16,8 +16,8 @@ body{
 
 body.pag_principal_fundo {
   background-image:
-    url('../imagens/sunrise-deltarune.960x540.gif'),
-    url('../imagens/deltarune_background.gif');
+    url('../img/sunrise-deltarune.960x540.gif'),
+    url('../img/deltarune_background.gif');
 
   background-repeat: no-repeat, repeat;
   background-position: top center, top left;
@@ -26,19 +26,22 @@ body.pag_principal_fundo {
 
 body.pag_loja_fundo {
   background-image:
-    url('../imagens/pink_shop.png'),
-    url('../imagens/deltarune_background.gif');
+    url('../img/pink_shop.png'),
+    url('../img/fundo_loja_grama.png');
 
   background-repeat: no-repeat, repeat;
   background-position: top center, top left;
   background-size: 100% auto, auto;
+
+  image-rendering: pixelated;
 }
 
 body.pag_sobre_fundo {
-  background-image: url('../imagens/sunrise-deltarune.960x540.gif');
+  background-image: url('../img/sunrise-deltarune.960x540.gif');
   background-repeat: repeat-y;/* repete só na vertical */
   background-position: top center;
   background-size: 100% auto;/* usa 100% da largura da pagina, altura proporcional */
+
 }
 
 .foto_pink_shop {
@@ -48,8 +51,6 @@ body.pag_sobre_fundo {
 .foto_sunrise {
   height: var(--altura_sunrise, auto);
 }
-
-
 
 .titulo{
     font-family: deltarune_logo;
@@ -103,8 +104,6 @@ body.pag_sobre_fundo {
 }
 
 .box img {
-    max-width: 100%;
-    max-height: 100%;
     position: absolute; /* uma em cima da outra */
 }
 
@@ -114,17 +113,31 @@ body.pag_sobre_fundo {
     background-color: rgba(138, 43, 226, 0.5); /*RED GREEN BLUE OPACIDADE*/
 }
 
+.item_desc p {
+    margin-top: 0; /* Tira o espaço extra que vem antes do parágrafo */
+    margin-bottom: 10px; /* Mantém um espaço legal antes dos status lá embaixo */
+}
+
 .item_titulo{
+
+    margin-bottom: 5px; /* Tira o espaço extra que vem antes do titulo */
+    margin-top: 0;
+
     background: linear-gradient(45deg,blueviolet,slateblue);
     background-clip: text;/*define até onde o plano de fundo (seja uma cor ou uma imagem) de um elemento deve se estender dentro de sua caixa*/
     -webkit-background-clip: text; /* Recorta o fundo no formato das letras */
     -webkit-text-fill-color: transparent; /* Faz a cor padrão do texto sumir */
+    filter:
+        drop-shadow(1px 0 0 black)
+        drop-shadow(-1px 0 0 black)
+        drop-shadow(0 1px 0 black)
+        drop-shadow(0 -1px 0 black);
 }
 
 .item {
     display: flex;
     align-items: center;/* centraliza verticalmente a img e o texto */
-    gap: 8px;/* espaço entre a imagem e o texto */
+    gap: 6px;/* espaço entre a imagem e o texto */
 }
 
 .stats {
@@ -152,7 +165,7 @@ body.pag_sobre_fundo {
     opacity: 0.5;
 }
 
-/*Variações para cada personagem*/
+/*Variações para cada personagem, PAG PRINCIPAL*/
 
 /*Aqua*/
 .container[class^="aqua"]{
@@ -305,7 +318,6 @@ body.pag_sobre_fundo {
     background-color: rgba(255, 255, 0, 0.5); /*RED GREEN BLUE OPACIDADE*/
 }
 
-
 /*Votação*/
 /*Oi professor eu sei que vc tá lendo isso, então eu quero confessar que eu odiei fazer essa merda de votação. no cmc foi simples né? só usar os forms e tá de boa mas ai eu pensei "ai isso é um trabalho né? não faz mal eu deixar um pouco mais bonito" e dessa forma eu gastei 3 horas da minha vida só nisso. TODA HORA eu via um efeito novo que eu queria implementar, mudava os parametros toda hora, ai as classes nãoq ueriam funcionar por algum motivo e eu to escrevendo isso na raicva pq DEU CERTO FINALEMETENAFNJBXVBNMJasckjhbadfkjhb. Enfim, não vou mais mexer nisso :)*/
 
@@ -378,9 +390,9 @@ body.pag_sobre_fundo {
 }
 
 .votacao_botoes button {
-  padding: 10px 24px; /* vertical | horizontal */
+  padding: 10px 24px; /* vertical horizontal */
   border: 2px solid black;
-  border-radius: 8px;
+  border-radius: 6px;
   font-family: determination;
   font-size: 1em;
   transition: transform 0.15s;
@@ -398,4 +410,82 @@ body.pag_sobre_fundo {
 .botao_enviar {
   background: linear-gradient(45deg, red, yellow);
   color: white;
+}
+
+/*Loja*/
+
+#moedas{
+    background: linear-gradient(180deg, white, #ff00ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+
+    text-align: center;
+}
+
+#flores_venda {
+  transition: opacity 0.6s ease;
+}
+
+.flor_loja{
+    display: block;
+    margin: 0 auto;
+    zoom: 4; /*Aumenta o tamanho*/
+    cursor: pointer;
+    padding: 12px;
+}
+
+#carrinho_itens {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  zoom: 2;
+  height: 30px;
+
+  margin-bottom: 30px; /*Só pra deixar o espaçamento mais bonito*/
+}
+
+.sprite_carrinho {
+  filter:
+    drop-shadow(1px 0 0 white)
+    drop-shadow(-1px 0 0 white)
+    drop-shadow(0 1px 0 white)
+    drop-shadow(0 -1px 0 white);
+}
+
+#botao_apagar_carrinho {
+  background: linear-gradient(45deg, gray,#C4A4A8);
+  color: white;
+}
+
+#botao_comprar {
+  background: linear-gradient(45deg, #C4A4A8,#ff00ff);
+  color: white;
+}
+
+#botao_outra_compra {
+  background: linear-gradient(45deg, gray,#ff00ff);
+  color: white;
+}
+
+.loja_botoes {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.loja_botoes button {
+  padding: 10px 24px;
+  border: 2px solid white;
+  border-radius: 6px;
+  font-family: determination;
+  font-size: 1em;
+  transition: transform 0.15s;
+}
+
+.loja_botoes button:hover {
+  transform: scale(1.05);
 }
