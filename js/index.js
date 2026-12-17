@@ -192,7 +192,12 @@ function imagem_altar(num) {
         }
         carrinho.push(num);
       } else {
-        tocarSom_normal("../sons/snd_cantselect.wav");
+        if (num != 6) {
+          tocarSom_normal("../sons/snd_cantselect.wav");
+        } else {
+          tocarSom_normal("../sons/Flowery_voiceclip_it's_all_yours.wav");
+          carrinho.push(num);
+        }
       }
     } else {
       carrinho.splice(id_item, 1);
